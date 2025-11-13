@@ -1,0 +1,94 @@
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-3xl font-bold text-primary mb-8">Generate AI Trading Strategy</h1>
+
+  <div class="card">
+    <p class="text-secondary mb-6">
+      Our AI will analyze market conditions and generate a customized trading strategy based on your preferences.
+    </p>
+
+    <%= form_with url: trading_strategies_path, method: :post, class: "space-y-6" do |f| %>
+      <div>
+        <%= label_tag :trading_pair, "Trading Pair", class: "block text-sm font-medium text-primary mb-2" %>
+        <%= select_tag :trading_pair, 
+            options_for_select([
+              ['BTC/USDT', 'BTCUSDT'],
+              ['ETH/USDT', 'ETHUSDT'],
+              ['BNB/USDT', 'BNBUSDT']
+            ]), 
+            class: "form-select w-full" %>
+      </div>
+
+      <div>
+        <%= label_tag :risk_profile, "Risk Profile", class: "block text-sm font-medium text-primary mb-2" %>
+        <%= select_tag :risk_profile, 
+            options_for_select([
+              ['Conservative - Focus on capital preservation', 'conservative'],
+              ['Balanced - Mix of growth and stability', 'balanced'],
+              ['Aggressive - Maximum profit potential', 'aggressive']
+            ], 'balanced'), 
+            class: "form-select w-full" %>
+      </div>
+
+      <div>
+        <%= label_tag :exchange_api_key_id, t('strategies.generate.api_key_label'), class: "block text-sm font-medium text-primary mb-2" %>
+        <% if @api_keys.any? %>
+          <%= select_tag :exchange_api_key_id,
+              options_for_select(
+                @api_keys.map { |key| ["#{key.display_name} - #{key.masked_api_key}", key.id] },
+                @api_keys.first&.id
+              ),
+              include_blank: t('strategies.generate.no_api_key'),
+              class: "form-select w-full" %>
+          <p class="text-sm text-muted mt-1"><%= t('strategies.generate.api_key_help') %></p>
+        <% else %>
+          <div class="bg-warning-bg border-l-4 border-warning p-4 rounded">
+            <p class="text-sm text-secondary">
+              ⚠️ <%= t('strategies.generate.no_api_keys') %>
+              <%= link_to t('api_keys.create_first'), new_exchange_api_key_path, class: "text-primary font-medium hover:underline" %>
+            </p>
+          </div>
+        <% end %>
+      </div>
+
+      <div>
+        <%= label_tag :ai_model, t('strategies.generate.ai_model_label'), class: "block text-sm font-medium text-primary mb-2" %>
+        <%= select_tag :ai_model, 
+            options_for_select([
+              ['Qwen 3 - ' + t('strategies.ai_models.qwen3_desc'), 'qwen-max'],
+              ['DeepSeek V3 - ' + t('strategies.ai_models.deepseek_desc'), 'deepseek-chat'],
+              ['Gemini 2.5 Flash - ' + t('strategies.ai_models.gemini_desc'), 'gemini-2.5-flash'],
+              ['GPT-4 Turbo - ' + t('strategies.ai_models.gpt4_desc'), 'gpt-4-turbo'],
+              ['Claude 3.5 Sonnet - ' + t('strategies.ai_models.claude_desc'), 'claude-3-5-sonnet']
+            ], 'qwen-max'), 
+            class: "form-select w-full" %>
+        <p class="text-sm text-muted mt-1"><%= t('strategies.generate.ai_model_help') %></p>
+      </div>
+
+      <div>
+        <%= label_tag :timeframe, "Preferred Timeframe (Optional)", class: "block text-sm font-medium text-primary mb-2" %>
+        <%= select_tag :timeframe, 
+            options_for_select([
+              ['Auto-select', ''],
+              ['1 Minute', '1m'],
+              ['5 Minutes', '5m'],
+              ['15 Minutes', '15m'],
+              ['1 Hour', '1h'],
+              ['4 Hours', '4h'],
+              ['1 Day', '1d']
+            ]), 
+            class: "form-select w-full" %>
+      </div>
+
+      <div class="bg-info-bg border-l-4 border-info p-4 rounded">
+        <p class="text-sm text-secondary">
+          💡 <strong>Tip:</strong> Start with a balanced risk profile and testnet mode to familiarize yourself with AI trading before using real funds.
+        </p>
+      </div>
+
+      <div class="flex gap-4">
+        <%= submit_tag "Generate Strategy", class: "btn-primary btn-lg" %>
+        <%= link_to "Cancel", trading_strategies_path, class: "btn-outline" %>
+      </div>
+    <% end %>
+  </div>
+</div>

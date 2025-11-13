@@ -1,0 +1,62 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-primary"><%= t('strategies.title') %></h1>
+    <%= link_to t('strategies.generate_new'), new_trading_strategy_path, class: "btn-primary" %>
+  </div>
+
+  <% if Current.user.trading_strategies.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% Current.user.trading_strategies.by_performance.each do |strategy| %>
+        <div class="card hover:shadow-lg transition-shadow">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-bold text-primary"><%= strategy.name %></h3>
+            <span class="badge-<%= strategy.status == 'active' ? 'success' : 'neutral' %>">
+              <%= strategy.status.capitalize %>
+            </span>
+          </div>
+
+          <p class="text-secondary text-sm mb-4"><%= truncate(strategy.description, length: 120) %></p>
+
+          <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+            <div>
+              <div class="text-muted"><%= t('strategies.total_trades') %></div>
+              <div class="text-primary font-bold"><%= strategy.total_trades %></div>
+            </div>
+            <div>
+              <div class="text-muted"><%= t('strategies.win_rate') %></div>
+              <div class="text-success font-bold"><%= strategy.win_rate %>%</div>
+            </div>
+            <div>
+              <div class="text-muted"><%= t('strategies.performance') %></div>
+              <div class="text-primary font-bold"><%= strategy.performance_score.round(2) %></div>
+            </div>
+            <div>
+              <div class="text-muted"><%= t('strategies.ai_model') %></div>
+              <div class="text-secondary text-xs"><%= strategy.ai_model.split('-').first %></div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <%= link_to t('strategies.show.strategy_details'), trading_strategy_path(strategy), class: "btn-sm btn-primary flex-1" %>
+            <% if strategy.status == 'active' %>
+              <%= button_to t('common.pause'), pause_trading_strategy_path(strategy), method: :patch, class: "btn-sm btn-warning" %>
+            <% else %>
+              <%= button_to t('common.activate'), activate_trading_strategy_path(strategy), method: :patch, class: "btn-sm btn-success" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="card text-center py-16">
+      <svg class="w-20 h-20 text-muted mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+      </svg>
+      <h2 class="text-2xl font-bold text-primary mb-4"><%= t('dashboard.no_strategies') %></h2>
+      <p class="text-secondary mb-6 max-w-md mx-auto">
+        <%= t('dashboard.no_strategies_desc') %>
+      </p>
+      <%= link_to t('strategies.generate_new'), new_trading_strategy_path, class: "btn-primary btn-lg" %>
+    </div>
+  <% end %>
+</div>

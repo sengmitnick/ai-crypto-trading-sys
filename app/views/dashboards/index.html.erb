@@ -1,0 +1,119 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-primary">Trading Dashboard</h1>
+    <%= link_to "New Strategy", new_trading_strategy_path, class: "btn-primary" %>
+  </div>
+
+  <!-- Portfolio Overview -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    <div class="card">
+      <div class="text-sm text-muted mb-1">Portfolio Value</div>
+      <div class="text-2xl font-bold text-primary">$<%= number_with_delimiter(@portfolio_value, delimiter: ',') %></div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted mb-1">24h P&L</div>
+      <div class="text-2xl font-bold <%= @daily_pnl >= 0 ? 'text-success' : 'text-danger' %>">
+        <%= @daily_pnl >= 0 ? '+' : '' %>$<%= number_with_delimiter(@daily_pnl, delimiter: ',') %>
+      </div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted mb-1">Active Trades</div>
+      <div class="text-2xl font-bold text-primary"><%= @active_trades_count %></div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted mb-1">Win Rate</div>
+      <div class="text-2xl font-bold text-success"><%= @win_rate %>%</div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Active Strategies -->
+    <div class="card">
+      <h2 class="text-xl font-bold text-primary mb-4">Active Strategies</h2>
+      <% if @active_strategies.any? %>
+        <div class="space-y-3">
+          <% @active_strategies.each do |strategy| %>
+            <div class="p-3 bg-surface-elevated rounded border border-border">
+              <div class="flex justify-between items-start mb-2">
+                <div class="font-bold text-primary"><%= strategy.name %></div>
+                <span class="badge-success">Active</span>
+              </div>
+              <div class="text-sm text-secondary mb-2"><%= truncate(strategy.description, length: 100) %></div>
+              <div class="flex gap-4 text-sm text-muted">
+                <span>Trades: <%= strategy.total_trades %></span>
+                <span>Win Rate: <%= strategy.win_rate %>%</span>
+                <span>Score: <%= strategy.performance_score %></span>
+              </div>
+              <%= link_to "View", trading_strategy_path(strategy), class: "btn-sm btn-primary mt-2" %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8 text-muted">
+          <p class="mb-4">No active strategies yet</p>
+          <%= link_to "Create Your First Strategy", new_trading_strategy_path, class: "btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Recent Trades -->
+    <div class="card">
+      <h2 class="text-xl font-bold text-primary mb-4">Recent Trades</h2>
+      <% if @recent_trades.any? %>
+        <div class="space-y-2">
+          <% @recent_trades.each do |trade| %>
+            <div class="p-3 bg-surface-elevated rounded border-l-4 <%= trade.profitable? ? 'border-success' : 'border-danger' %>">
+              <div class="flex justify-between items-start">
+                <div>
+                  <div class="font-bold text-primary"><%= trade.symbol %></div>
+                  <div class="text-sm text-muted"><%= trade.side.upcase %> • <%= time_ago_in_words(trade.opened_at) %> ago</div>
+                </div>
+                <div class="text-right">
+                  <div class="<%= trade.profitable? ? 'text-success' : 'text-danger' %> font-bold">
+                    <%= trade.profit_loss >= 0 ? '+' : '' %>$<%= number_with_precision(trade.profit_loss, precision: 2) %>
+                  </div>
+                  <div class="text-sm text-muted"><%= trade.status %></div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8 text-muted">No trades yet</div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- API Keys Status -->
+  <div class="card mt-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-bold text-primary">Exchange API Keys</h2>
+      <%= link_to "Add API Key", new_exchange_api_key_path, class: "btn-sm btn-primary" %>
+    </div>
+    <% if @api_keys.any? %>
+      <div class="grid md:grid-cols-2 gap-4">
+        <% @api_keys.each do |api_key| %>
+          <div class="p-4 bg-surface-elevated rounded border border-border">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="font-bold text-primary"><%= api_key.display_name %></div>
+                <div class="text-sm text-muted font-mono"><%= api_key.masked_api_key %></div>
+              </div>
+              <%= link_to "Delete", exchange_api_key_path(api_key), method: :delete, data: { confirm: "Are you sure?" }, class: "btn-sm btn-danger" %>
+            </div>
+            <div class="mt-2">
+              <span class="badge-<%= api_key.is_testnet ? 'warning' : 'info' %>">
+                <%= api_key.is_testnet ? 'Testnet' : 'Live' %>
+              </span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-8 text-muted">
+        <p class="mb-4">No API keys configured</p>
+        <%= link_to "Add Exchange API Key", new_exchange_api_key_path, class: "btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

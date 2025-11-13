@@ -1,0 +1,309 @@
+zh-CN:
+  # Common translations
+  common:
+    app_name: "CryptoAI Trader"
+    welcome: "欢迎"
+    sign_in: "登录"
+    sign_up: "注册"
+    sign_out: "退出"
+    back: "返回"
+    edit: "编辑"
+    delete: "删除"
+    create: "创建"
+    update: "更新"
+    cancel: "取消"
+    save: "保存"
+    save_changes: "保存更改"
+    confirm: "确认"
+    search: "搜索"
+    filter: "筛选"
+    actions: "操作"
+    status: "状态"
+    created_at: "创建时间"
+    updated_at: "更新时间"
+    active: "活跃"
+    inactive: "未激活"
+    ago: "前"
+    activate: "激活"
+    pause: "暂停"
+    
+  # Navigation
+  nav:
+    home: "首页"
+    dashboard: "控制面板"
+    strategies: "交易策略"
+    api_keys: "API密钥"
+    profile: "个人资料"
+    admin: "管理后台"
+    
+  # Home page
+  home:
+    title: "AI驱动的加密货币交易平台"
+    subtitle: "利用人工智能技术，自动生成和执行交易策略"
+    get_started: "开始使用"
+    learn_more: "了解更多"
+    
+    features:
+      title: "核心功能"
+      ai_strategy:
+        title: "AI策略生成"
+        description: "选择大语言模型（Gemini、GPT-4、Claude），自动生成定制化交易策略"
+      simulation:
+        title: "模拟交易"
+        description: "在测试网环境中安全测试策略，零风险验证交易逻辑"
+      live_trading:
+        title: "实盘交易"
+        description: "策略验证通过后，一键切换至币安主网进行真实交易"
+      portfolio:
+        title: "投资组合追踪"
+        description: "实时监控投资组合价值、盈亏和交易表现"
+        
+    how_it_works:
+      title: "如何运作"
+      step1:
+        title: "1. 生成策略"
+        description: "选择交易对、风险偏好和AI模型，让AI为您创建交易策略"
+      step2:
+        title: "2. 添加API密钥"
+        description: "连接您的币安账户（建议先使用测试网）"
+      step3:
+        title: "3. 测试策略"
+        description: "在模拟环境中运行策略，监控表现指标"
+      step4:
+        title: "4. 启动实盘"
+        description: "策略表现稳定后，切换至真实交易环境"
+        
+    cta:
+      ready: "准备开始？"
+      sign_up_now: "立即注册"
+      already_member: "已有账户？"
+      sign_in_here: "点击登录"
+      
+  # Dashboard
+  dashboard:
+    title: "交易控制面板"
+    portfolio_overview: "投资组合概览"
+    portfolio_value: "投资组合价值"
+    daily_pnl: "今日盈亏"
+    active_trades: "活跃交易"
+    win_rate: "胜率"
+    active_strategies: "活跃策略"
+    view_all: "查看全部"
+    recent_trades: "最近交易"
+    no_strategies: "暂无活跃策略"
+    no_strategies_desc: "生成您的第一个AI交易策略以开始使用"
+    generate_strategy: "生成策略"
+    no_trades: "暂无交易记录"
+    no_trades_desc: "激活策略后，交易记录将显示在此处"
+    
+  # Trading Strategies
+  strategies:
+    title: "交易策略"
+    my_strategies: "我的策略"
+    generate_new: "生成新策略"
+    
+    ai_models:
+      qwen3_desc: "阿里云通义千问，强大的中文理解能力"
+      deepseek_desc: "DeepSeek深度求索，卓越的推理能力"
+      gemini_desc: "Google最新模型，快速且高效"
+      gpt4_desc: "OpenAI旗舰模型，平衡性能优秀"
+      claude_desc: "Anthropic最新模型，精准分析"
+    strategy_name: "策略名称"
+    strategy_description: "策略描述"
+    ai_model: "AI模型"
+    performance: "表现"
+    performance_score: "表现评分"
+    total_trades: "总交易数"
+    profitable_trades: "盈利交易"
+    win_rate: "胜率"
+    status: "状态"
+    created: "创建时间"
+    actions: "操作"
+    
+    status_values:
+      active: "活跃"
+      inactive: "未激活"
+      testing: "测试中"
+      
+    generate:
+      title: "生成AI交易策略"
+      description: "我们的AI将分析市场状况，根据您的偏好生成定制化交易策略"
+      trading_pair: "交易对"
+      risk_profile: "风险偏好"
+      risk_conservative: "保守型 - 专注资本保值"
+      risk_balanced: "平衡型 - 增长与稳定兼顾"
+      risk_aggressive: "激进型 - 追求最大收益"
+      api_key_label: "选择API密钥"
+      no_api_key: "-- 不关联API密钥 --"
+      api_key_help: "选择用于执行此策略的交易所API密钥（可选）"
+      no_api_keys: "您还没有创建任何API密钥"
+      ai_model_label: "AI模型"
+      ai_model_help: "不同AI模型可能生成不同的策略方法"
+      timeframe: "时间周期（可选）"
+      timeframe_auto: "自动选择"
+      generate_button: "生成策略"
+      tip: "提示"
+      tip_text: "建议先使用平衡型风险偏好和测试网模式，在投入真实资金前熟悉AI交易"
+      
+    show:
+      strategy_details: "策略详情"
+      description_title: "策略描述"
+      rules_title: "交易规则"
+      parameters_title: "策略参数"
+      recent_trades_title: "最近交易"
+      no_trades: "暂无交易记录。激活此策略以开始交易。"
+      ready_to_start: "准备开始？"
+      ready_text: "激活此策略以开始自动交易。"
+      edit_strategy: "编辑策略"
+      back_to_strategies: "返回策略列表"
+      
+    edit:
+      title: "编辑交易策略"
+      name_label: "策略名称"
+      description_label: "描述"
+      rules_label: "策略规则"
+      rules_help: "定义您的入场和出场条件"
+      status_label: "状态"
+      status_inactive: "未激活 - 策略已暂停"
+      status_active: "活跃 - 当前正在交易"
+      status_testing: "测试 - 仅回测模式"
+      warning: "警告"
+      warning_text: "在策略活跃时更改参数可能影响正在进行的交易。建议先暂停策略。"
+      delete_strategy: "删除策略"
+      delete_confirm: "确定删除？这将删除所有相关交易记录且无法撤销。"
+      
+    flash:
+      activated: "策略已激活！"
+      paused: "策略已暂停。"
+      
+    form:
+      success_created: "交易策略生成成功！"
+      success_updated: "策略更新成功！"
+      success_deleted: "策略删除成功！"
+      error_generate: "生成策略失败。请重试。"
+      error_update: "更新策略失败。"
+      
+  # Exchange API Keys
+  api_keys:
+    title: "交易所API密钥"
+    my_keys: "我的API密钥"
+    add_new: "添加新密钥"
+    create_first: "立即创建第一个API密钥"
+    description: "连接您的交易所API密钥以启用交易。我们支持币安测试网和主网。"
+    exchange: "交易所"
+    environment: "环境"
+    testnet: "测试网"
+    mainnet: "主网"
+    masked_key: "密钥（部分隐藏）"
+    last_used: "最近使用"
+    no_keys: "暂无API密钥"
+    no_keys_desc: "添加您的第一个API密钥以开始交易"
+    
+    new:
+      title: "添加API密钥"
+      exchange_label: "交易所"
+      api_key_label: "API Key"
+      api_secret_label: "API Secret"
+      testnet_label: "测试网模式"
+      testnet_help: "启用测试网进行无风险交易模拟"
+      security_note: "安全提示"
+      security_text: "您的API密钥将使用AES-256-CBC加密存储。我们建议："
+      security_tips:
+        - "先使用测试网密钥进行测试"
+        - "在币安上启用IP白名单"
+        - "限制API密钥权限（仅交易，不允许提现）"
+        - "定期轮换密钥"
+      get_binance_keys: "如何获取币安API密钥"
+      testnet_link: "测试网"
+      mainnet_link: "主网"
+      add_button: "添加密钥"
+      
+    flash:
+      created: "API密钥添加成功！"
+      updated: "API密钥更新成功！"
+      deleted: "API密钥删除成功！"
+      activated: "API密钥已激活"
+      paused: "API密钥已暂停"
+      error_create: "添加API密钥失败。"
+      
+    form:
+      delete_confirm: "确定删除此API密钥？相关的交易记录将保留。"
+      
+  # Trades
+  trades:
+    symbol: "交易对"
+    side: "方向"
+    buy: "买入"
+    sell: "卖出"
+    quantity: "数量"
+    entry_price: "入场价"
+    exit_price: "出场价"
+    pnl: "盈亏"
+    status: "状态"
+    opened_at: "开仓时间"
+    closed_at: "平仓时间"
+    notes: "备注"
+    
+    status_values:
+      open: "持仓中"
+      closed: "已平仓"
+      
+  # Authentication
+  auth:
+    sign_in:
+      title: "登录账户"
+      email: "邮箱"
+      password: "密码"
+      remember_me: "记住我"
+      submit: "登录"
+      no_account: "还没有账户？"
+      sign_up_link: "立即注册"
+      forgot_password: "忘记密码？"
+      
+    sign_up:
+      title: "创建账户"
+      email: "邮箱"
+      password: "密码"
+      password_confirmation: "确认密码"
+      submit: "注册"
+      already_have_account: "已有账户？"
+      sign_in_link: "立即登录"
+      
+    sign_out:
+      success: "退出登录成功"
+      
+    forgot_password:
+      title: "重置密码"
+      email: "邮箱"
+      submit: "发送重置链接"
+      back_to_sign_in: "返回登录"
+      
+  # Flash messages
+  flash:
+    success: "操作成功"
+    error: "操作失败"
+    notice: "提示"
+    alert: "警告"
+    
+  # Errors
+  errors:
+    not_authorized: "您无权执行此操作"
+    not_found: "未找到请求的资源"
+    server_error: "服务器错误，请稍后重试"
+    validation_failed: "验证失败"
+    
+  # Date and time
+  datetime:
+    formats:
+      default: "%Y年%m月%d日 %H:%M"
+      short: "%m月%d日"
+      long: "%Y年%m月%d日 %H时%M分%S秒"
+      
+  # Numbers
+  number:
+    currency:
+      format:
+        unit: "¥"
+        precision: 2
+        delimiter: ","
+        separator: "."

@@ -1,0 +1,60 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-primary"><%= t('api_keys.title') %></h1>
+    <%= link_to t('api_keys.add_new'), new_exchange_api_key_path, class: "btn-primary" %>
+  </div>
+
+  <div class="card">
+    <p class="text-secondary mb-6">
+      <%= t('api_keys.description') %>
+    </p>
+
+    <% if Current.user.exchange_api_keys.any? %>
+      <div class="space-y-4">
+        <% Current.user.exchange_api_keys.each do |api_key| %>
+          <div class="p-4 bg-surface-elevated rounded-lg border border-border">
+            <div class="flex justify-between items-start">
+              <div class="flex-1">
+                <h3 class="font-bold text-primary text-lg"><%= api_key.display_name %></h3>
+                <div class="text-sm text-muted font-mono mt-1"><%= api_key.masked_api_key %></div>
+                <div class="flex gap-2 mt-3">
+                  <span class="badge-<%= api_key.is_testnet ? 'warning' : 'info' %>">
+                    <%= api_key.is_testnet ? t('api_keys.testnet') : t('api_keys.mainnet') %>
+                  </span>
+                </div>
+                <% if api_key.last_used_at.present? %>
+                  <div class="text-sm text-muted mt-2">
+                    <%= t('api_keys.last_used') %>: <%= time_ago_in_words(api_key.last_used_at) %> <%= t('common.ago') %>
+                  </div>
+                <% end %>
+              </div>
+              <div class="flex gap-2">
+                <%= button_to t('common.delete'), exchange_api_key_path(api_key), 
+                    method: :delete, 
+                    data: { turbo_confirm: t('api_keys.form.delete_confirm') }, 
+                    class: "btn-danger btn-sm" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-12">
+        <svg class="w-16 h-16 text-muted mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+        <p class="text-muted mb-4"><%= t('api_keys.no_keys') %></p>
+        <%= link_to t('api_keys.add_new'), new_exchange_api_key_path, class: "btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="card mt-6 bg-info-bg border-l-4 border-info">
+    <h3 class="font-bold text-info mb-2"><%= t('api_keys.new.security_note') %></h3>
+    <ul class="text-sm text-secondary space-y-1 list-disc list-inside">
+      <% t('api_keys.new.security_tips').each do |tip| %>
+        <li><%= tip %></li>
+      <% end %>
+    </ul>
+  </div>
+</div>

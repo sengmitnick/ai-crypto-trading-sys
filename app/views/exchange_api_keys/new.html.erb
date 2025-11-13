@@ -1,0 +1,52 @@
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-3xl font-bold text-primary mb-8">Add Exchange API Key</h1>
+
+  <div class="card">
+    <div class="alert-warning mb-6">
+      <p class="font-bold mb-2">🔒 Security First</p>
+      <p class="text-sm">Your API keys will be encrypted before storage. We recommend starting with testnet mode for safe practice trading.</p>
+    </div>
+
+    <%= form_with model: ExchangeApiKey.new, url: exchange_api_keys_path, class: "space-y-6" do |f| %>
+      <%= render 'shared/form_error_message', model: f.object %>
+
+      <div>
+        <%= f.label :exchange_name, "Exchange", class: "block text-sm font-medium text-primary mb-2" %>
+        <%= f.select :exchange_name, [['Binance', 'binance']], {}, class: "form-input w-full" %>
+        <p class="text-sm text-muted mt-1">Currently only Binance is supported</p>
+      </div>
+
+      <div>
+        <%= f.label :api_key, "API Key", class: "block text-sm font-medium text-primary mb-2" %>
+        <%= f.text_field :api_key, class: "form-input w-full font-mono", placeholder: "Enter your API key" %>
+      </div>
+
+      <div>
+        <%= f.label :api_secret, "API Secret", class: "block text-sm font-medium text-primary mb-2" %>
+        <%= f.password_field :api_secret, class: "form-input w-full font-mono", placeholder: "Enter your API secret" %>
+      </div>
+
+      <div class="flex items-center">
+        <%= f.check_box :is_testnet, checked: true, class: "form-checkbox" %>
+        <%= f.label :is_testnet, "Use Testnet (Simulation Mode - Recommended for first time)", class: "ml-2 text-sm text-secondary" %>
+      </div>
+
+      <div class="flex gap-4">
+        <%= f.submit "Add API Key", class: "btn-primary" %>
+        <%= link_to "Cancel", exchange_api_keys_path, class: "btn-outline" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="card mt-6 bg-info-bg border-l-4 border-info">
+    <h3 class="font-bold text-info mb-3">📖 How to Get Binance API Keys</h3>
+    <ol class="text-sm text-secondary space-y-2 list-decimal list-inside">
+      <li>Log in to your Binance account</li>
+      <li>Go to Account > API Management</li>
+      <li>Click "Create API"</li>
+      <li>Complete security verification</li>
+      <li>Enable "Enable Spot & Margin Trading" (do NOT enable withdrawals)</li>
+      <li>For testnet: visit <a href="https://testnet.binance.vision/" target="_blank" class="text-primary underline">testnet.binance.vision</a></li>
+    </ol>
+  </div>
+</div>

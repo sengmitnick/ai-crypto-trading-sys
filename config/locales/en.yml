@@ -1,0 +1,309 @@
+en:
+  # Common translations
+  common:
+    app_name: "CryptoAI Trader"
+    welcome: "Welcome"
+    sign_in: "Sign In"
+    sign_up: "Sign Up"
+    sign_out: "Sign Out"
+    back: "Back"
+    edit: "Edit"
+    delete: "Delete"
+    create: "Create"
+    update: "Update"
+    cancel: "Cancel"
+    save: "Save"
+    save_changes: "Save Changes"
+    confirm: "Confirm"
+    search: "Search"
+    filter: "Filter"
+    actions: "Actions"
+    status: "Status"
+    created_at: "Created At"
+    updated_at: "Updated At"
+    active: "Active"
+    inactive: "Inactive"
+    ago: "ago"
+    activate: "Activate"
+    pause: "Pause"
+    
+  # Navigation
+  nav:
+    home: "Home"
+    dashboard: "Dashboard"
+    strategies: "Strategies"
+    api_keys: "API Keys"
+    profile: "Profile"
+    admin: "Admin"
+    
+  # Home page
+  home:
+    title: "AI-Powered Cryptocurrency Trading Platform"
+    subtitle: "Leverage artificial intelligence to automatically generate and execute trading strategies"
+    get_started: "Get Started"
+    learn_more: "Learn More"
+    
+    features:
+      title: "Core Features"
+      ai_strategy:
+        title: "AI Strategy Generation"
+        description: "Select LLM models (Gemini, GPT-4, Claude) to automatically generate customized trading strategies"
+      simulation:
+        title: "Simulation Trading"
+        description: "Safely test strategies in testnet environment with zero risk validation"
+      live_trading:
+        title: "Live Trading"
+        description: "Switch to Binance mainnet for real trading after strategy validation"
+      portfolio:
+        title: "Portfolio Tracking"
+        description: "Real-time monitoring of portfolio value, P&L, and trading performance"
+        
+    how_it_works:
+      title: "How It Works"
+      step1:
+        title: "1. Generate Strategy"
+        description: "Choose trading pair, risk profile, and AI model to create your trading strategy"
+      step2:
+        title: "2. Add API Keys"
+        description: "Connect your Binance account (testnet recommended first)"
+      step3:
+        title: "3. Test Strategy"
+        description: "Run strategy in simulation environment and monitor performance metrics"
+      step4:
+        title: "4. Go Live"
+        description: "Switch to real trading environment after stable strategy performance"
+        
+    cta:
+      ready: "Ready to Start?"
+      sign_up_now: "Sign Up Now"
+      already_member: "Already a member?"
+      sign_in_here: "Sign In Here"
+      
+  # Dashboard
+  dashboard:
+    title: "Trading Dashboard"
+    portfolio_overview: "Portfolio Overview"
+    portfolio_value: "Portfolio Value"
+    daily_pnl: "Daily P&L"
+    active_trades: "Active Trades"
+    win_rate: "Win Rate"
+    active_strategies: "Active Strategies"
+    view_all: "View All"
+    recent_trades: "Recent Trades"
+    no_strategies: "No active strategies"
+    no_strategies_desc: "Generate your first AI trading strategy to get started"
+    generate_strategy: "Generate Strategy"
+    no_trades: "No trades yet"
+    no_trades_desc: "Trades will appear here once you activate a strategy"
+    
+  # Trading Strategies
+  strategies:
+    title: "Trading Strategies"
+    my_strategies: "My Strategies"
+    generate_new: "Generate New Strategy"
+    
+    ai_models:
+      qwen3_desc: "Alibaba Qwen, Strong Chinese understanding"
+      deepseek_desc: "DeepSeek, Excellent reasoning capabilities"
+      gemini_desc: "Google's latest, Fast and efficient"
+      gpt4_desc: "OpenAI flagship, Balanced performance"
+      claude_desc: "Anthropic's latest, Precise analysis"
+    strategy_name: "Strategy Name"
+    strategy_description: "Strategy Description"
+    ai_model: "AI Model"
+    performance: "Performance"
+    performance_score: "Performance Score"
+    total_trades: "Total Trades"
+    profitable_trades: "Profitable Trades"
+    win_rate: "Win Rate"
+    status: "Status"
+    created: "Created"
+    actions: "Actions"
+    
+    status_values:
+      active: "Active"
+      inactive: "Inactive"
+      testing: "Testing"
+      
+    generate:
+      title: "Generate AI Trading Strategy"
+      description: "Our AI will analyze market conditions and generate a customized trading strategy based on your preferences"
+      trading_pair: "Trading Pair"
+      risk_profile: "Risk Profile"
+      risk_conservative: "Conservative - Focus on capital preservation"
+      risk_balanced: "Balanced - Mix of growth and stability"
+      risk_aggressive: "Aggressive - Maximum profit potential"
+      api_key_label: "Select API Key"
+      no_api_key: "-- No API Key --"
+      api_key_help: "Select the exchange API key to execute this strategy (optional)"
+      no_api_keys: "You haven't created any API keys yet"
+      ai_model_label: "AI Model"
+      ai_model_help: "Different AI models may generate varying strategy approaches"
+      timeframe: "Preferred Timeframe (Optional)"
+      timeframe_auto: "Auto-select"
+      generate_button: "Generate Strategy"
+      tip: "Tip"
+      tip_text: "Start with a balanced risk profile and testnet mode to familiarize yourself with AI trading before using real funds"
+      
+    show:
+      strategy_details: "Strategy Details"
+      description_title: "Strategy Description"
+      rules_title: "Trading Rules"
+      parameters_title: "Strategy Parameters"
+      recent_trades_title: "Recent Trades"
+      no_trades: "No trades yet. Activate this strategy to start trading."
+      ready_to_start: "Ready to start?"
+      ready_text: "Activate this strategy to begin automated trading."
+      edit_strategy: "Edit Strategy"
+      back_to_strategies: "Back to Strategies"
+      
+    edit:
+      title: "Edit Trading Strategy"
+      name_label: "Strategy Name"
+      description_label: "Description"
+      rules_label: "Strategy Rules"
+      rules_help: "Define your entry and exit conditions"
+      status_label: "Status"
+      status_inactive: "Inactive - Strategy is paused"
+      status_active: "Active - Currently trading"
+      status_testing: "Testing - Backtest mode only"
+      warning: "Warning"
+      warning_text: "Changing strategy parameters while active may affect ongoing trades. Consider pausing the strategy first."
+      delete_strategy: "Delete Strategy"
+      delete_confirm: "Are you sure? This will delete all associated trades and cannot be undone."
+      
+    flash:
+      activated: "Strategy activated!"
+      paused: "Strategy paused."
+      
+    form:
+      success_created: "Trading strategy successfully generated!"
+      success_updated: "Strategy updated successfully!"
+      success_deleted: "Strategy deleted successfully!"
+      error_generate: "Failed to generate strategy. Please try again."
+      error_update: "Failed to update strategy."
+      
+  # Exchange API Keys
+  api_keys:
+    title: "Exchange API Keys"
+    my_keys: "My API Keys"
+    add_new: "Add New API Key"
+    create_first: "Create Your First API Key Now"
+    description: "Connect your exchange API keys to enable trading. We support Binance testnet and mainnet."
+    exchange: "Exchange"
+    environment: "Environment"
+    testnet: "Testnet"
+    mainnet: "Mainnet"
+    masked_key: "API Key (Masked)"
+    last_used: "Last Used"
+    no_keys: "No API keys yet"
+    no_keys_desc: "Add your first API key to start trading"
+    
+    new:
+      title: "Add API Key"
+      exchange_label: "Exchange"
+      api_key_label: "API Key"
+      api_secret_label: "API Secret"
+      testnet_label: "Testnet Mode"
+      testnet_help: "Enable testnet for risk-free trading simulation"
+      security_note: "Security Note"
+      security_text: "Your API keys will be encrypted using AES-256-CBC. We recommend:"
+      security_tips:
+        - "Use testnet keys first for testing"
+        - "Enable IP whitelist on Binance"
+        - "Limit API key permissions (trading only, no withdrawals)"
+        - "Rotate keys regularly"
+      get_binance_keys: "How to get Binance API Keys"
+      testnet_link: "Testnet"
+      mainnet_link: "Mainnet"
+      add_button: "Add Key"
+      
+    flash:
+      created: "API key added successfully!"
+      updated: "API key updated successfully!"
+      deleted: "API key deleted successfully!"
+      activated: "API key activated"
+      paused: "API key paused"
+      error_create: "Failed to add API key."
+      
+    form:
+      delete_confirm: "Are you sure you want to delete this API key? Associated trades will be preserved."
+      
+  # Trades
+  trades:
+    symbol: "Symbol"
+    side: "Side"
+    buy: "Buy"
+    sell: "Sell"
+    quantity: "Quantity"
+    entry_price: "Entry Price"
+    exit_price: "Exit Price"
+    pnl: "P&L"
+    status: "Status"
+    opened_at: "Opened At"
+    closed_at: "Closed At"
+    notes: "Notes"
+    
+    status_values:
+      open: "Open"
+      closed: "Closed"
+      
+  # Authentication
+  auth:
+    sign_in:
+      title: "Sign In to Your Account"
+      email: "Email"
+      password: "Password"
+      remember_me: "Remember me"
+      submit: "Sign In"
+      no_account: "Don't have an account?"
+      sign_up_link: "Sign up now"
+      forgot_password: "Forgot password?"
+      
+    sign_up:
+      title: "Create an Account"
+      email: "Email"
+      password: "Password"
+      password_confirmation: "Confirm Password"
+      submit: "Sign Up"
+      already_have_account: "Already have an account?"
+      sign_in_link: "Sign in now"
+      
+    sign_out:
+      success: "Signed out successfully"
+      
+    forgot_password:
+      title: "Reset Your Password"
+      email: "Email"
+      submit: "Send Reset Link"
+      back_to_sign_in: "Back to Sign In"
+      
+  # Flash messages
+  flash:
+    success: "Success"
+    error: "Error"
+    notice: "Notice"
+    alert: "Alert"
+    
+  # Errors
+  errors:
+    not_authorized: "You are not authorized to perform this action"
+    not_found: "The requested resource was not found"
+    server_error: "Server error, please try again later"
+    validation_failed: "Validation failed"
+    
+  # Date and time
+  datetime:
+    formats:
+      default: "%Y-%m-%d %H:%M"
+      short: "%m-%d"
+      long: "%B %d, %Y %H:%M:%S"
+      
+  # Numbers
+  number:
+    currency:
+      format:
+        unit: "$"
+        precision: 2
+        delimiter: ","
+        separator: "."
